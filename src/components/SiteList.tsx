@@ -164,27 +164,33 @@ export const SiteList = () => {
         .pagination-controls {
           margin-top: 32px;
           display: flex;
+          flex-direction: row;
           gap: 16px;
           align-items: center;
           justify-content: center;
-          padding: 16px;
+          padding: 12px 24px;
           background: var(--surface);
-          border-radius: 12px;
+          border-radius: 9999px; /* Pill shape */
           border: 1px solid var(--border);
           box-shadow: var(--shadow-sm);
-          width: fit-content;
+          width: max-content; /* Ensure it takes needed space */
+          max-width: 100%;
           margin-left: auto;
           margin-right: auto;
         }
         .btn {
-            padding: 8px 16px;
+            padding: 8px 20px;
             cursor: pointer;
             background: white;
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 9999px;
             color: var(--text-main);
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 0.9rem;
             transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .btn:hover:not(:disabled) {
             border-color: var(--primary);
@@ -195,11 +201,16 @@ export const SiteList = () => {
             opacity: 0.5;
             cursor: not-allowed;
             background: #f8fafc;
+            color: var(--text-secondary);
         }
         .page-info {
             font-variant-numeric: tabular-nums;
-            font-weight: 500;
+            font-weight: 600;
             color: var(--text-secondary);
+            font-size: 0.9rem;
+            white-space: nowrap; /* Prevent text wrapping */
+            min-width: 80px;
+            text-align: center;
         }
         .error-message {
             color: #b91c1c;
